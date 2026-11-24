@@ -1443,7 +1443,7 @@ DESTINATION-DIR is the directory where the LSP server will be installed."
            (eglot-java--make-path
             cache-dir
             (save-match-data
-              (when (string-match "jdt://contents/\\(.*?\\)/\\(.*\\)\.class\\?" uri)
+              (when (string-match "jdt://contents/\\(.*?\\)/\\(.*\\)\.\\(java\\|class\\)\\?" uri)
                 (format "%s.java" (replace-regexp-in-string "/" "." (match-string 2 uri) t t))))))))
     (unless (file-readable-p source-file)
       (let ((content (jsonrpc-request (eglot-java--find-server) :java/classFileContents (list :uri uri)))
